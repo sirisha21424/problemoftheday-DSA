@@ -1,0 +1,27 @@
+class Solution {
+    public int minEdges(ArrayList<ArrayList<Integer>> adj, int u, int v) {
+        // code here
+        Queue<Integer> q=new LinkedList<>();
+        int n=adj.size();
+        int[] dist=new int[n];
+        Arrays.fill(dist,-1);
+        q.offer(u);
+        dist[u]=0;
+        while(!q.isEmpty())
+        {   int node=q.poll();
+            
+            if(node==v)
+            {  return dist[node];
+            }
+            for(int i=0;i<adj.get(node).size();i++)
+            {   int neighbour=adj.get(node).get(i);
+                if(dist[neighbour]==-1)
+                {   dist[neighbour]=dist[node]+1;
+                    q.offer(neighbour);
+                }
+                
+            }
+        }
+        return -1;
+    }
+}
