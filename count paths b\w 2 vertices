@@ -1,0 +1,35 @@
+class Solution {
+    public int countPaths(ArrayList<ArrayList<Integer>> adj, int u, int v) {
+        // code here
+        int n = adj.size();
+        int mod = 1000000007;
+        int[] indegree = new int[n];
+        int[] ways = new int[n];
+        for(int i=0;i<n;i++)
+        {   for(int j=0;j<adj.get(i).size();j++)
+            {   int neighbour = adj.get(i).get(j);
+                indegree[neighbour]++;
+            }
+        }
+        Queue<Integer> q = new LinkedList<>();
+        for(int i=0;i<n;i++)
+        {   if(indegree[i]==0)
+            {   q.offer(i);
+            }
+        }
+        ways[u] = 1;
+        while(!q.isEmpty())
+        {   int node=q.poll();
+            for(int i=0;i<adj.get(node).size();i++)
+            {   int neighbour = adj.get(node).get(i);
+                ways[neighbour] = (ways[neighbour] + ways[node]) % mod;
+                indegree[neighbour]--;
+                if(indegree[neighbour]==0)
+                {   q.offer(neighbour);
+                }
+            }
+        }
+        return ways[v];
+            
+    }
+}
