@@ -1,0 +1,27 @@
+class Solution {
+    public int findMaximumCookieStudents(int[] Student, int[] Cookie) {
+        //your code goes here
+        Arrays.sort(Student);
+        Arrays.sort(Cookie);
+        int i=0;
+        int j=0;
+        int n1=Student.length;
+        int n2=Cookie.length;
+        int count=0;
+        while(i<n1 && j<n2)
+        {   if(Student[i]<=Cookie[j])
+            {   count++;
+                i++;
+                j++;
+            }
+            else if(Student[i]>Cookie[i])
+            {   j++;
+            }    
+            else
+            {   i++;
+            }        
+        }
+        return count;
+
+    }
+}
