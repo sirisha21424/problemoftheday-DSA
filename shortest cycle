@@ -1,0 +1,34 @@
+class Solution {
+    public int shortCycle(ArrayList<ArrayList<Integer>> adj) {
+        // Code here
+        int n=adj.size();
+        int ans=Integer.MAX_VALUE;
+        for(int i=0;i<n;i++)
+        {     int[] dist=new int[n];
+              int[] parent=new int[n];
+              Arrays.fill(dist,-1);
+              Arrays.fill(parent,-1);
+              Queue<Integer> q=new LinkedList<>();
+              q.offer(i);
+              dist[i]=0;
+              while(!q.isEmpty())
+              { int node=q.poll();
+                for(int j=0;j<adj.get(node).size();j++)
+                {   int k=adj.get(node).get(j);
+                    if(dist[k]==-1)
+                    {   dist[k]=dist[node]+1;
+                        parent[k]=node;
+                        q.offer(k);
+                    }
+                    else if(parent[node]!=k)
+                    {   ans=Math.min(ans,dist[node]+dist[k]+1);
+                    }
+                }
+              }
+        
+        }
+        if(ans==Integer.MAX_VALUE)
+            return -1;
+        return ans;
+    }
+}
