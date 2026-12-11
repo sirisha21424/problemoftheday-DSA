@@ -1,0 +1,26 @@
+class Solution {
+    public int findPlatform(int[] Arrival, int[] Departure) {
+        //your code goes here
+        Arrays.sort(Arrival);
+        Arrays.sort(Departure);
+        int n=Arrival.length;
+        int m=Departure.length;
+        int count=1;
+        int maxcount=1;
+        int i=1;
+        int j=0;
+        while(i<n && j<m)
+        {   if(Arrival[i]<=Departure[j])
+            {   count++;
+                i++;
+            }
+            else
+            {   count--;
+                j++;
+            }
+            maxcount=Math.max(maxcount,count);
+        }
+        return maxcount;
+
+    }
+}
