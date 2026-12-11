@@ -1,0 +1,40 @@
+class Solution {
+    public int diameter(ArrayList<ArrayList<Integer>> adj) {
+        // Code here
+        int n=adj.size();
+        int[] dist=new int[n];
+        bfs(0,adj,n,dist);
+        int largest=dist[0];
+        int index=0;
+        for(int i=1;i<n;i++)
+        {   if(largest<dist[i])
+            {   index=i;
+                largest=dist[i];
+            }
+        }
+        bfs(index,adj,n,dist);
+        int max=dist[0];
+        for(int i=0;i<n;i++)
+        {   if(dist[i]>max)
+            {   max=dist[i];
+            }
+        }
+        return max;
+    }
+    public void bfs(int a,ArrayList<ArrayList<Integer>> adj,int n,int[] dist)
+    {       Arrays.fill(dist,-1);
+            Queue<Integer> q=new LinkedList<>();
+            q.offer(a);
+            dist[a]=0;
+            while(!q.isEmpty())
+            {   int node=q.poll();
+                for(int i=0;i<adj.get(node).size();i++)
+                {   int k=adj.get(node).get(i);
+                    if(dist[k]==-1)
+                    {   dist[k]=dist[node]+1;
+                        q.offer(k);
+                    }
+                }
+            }
+    }
+}
