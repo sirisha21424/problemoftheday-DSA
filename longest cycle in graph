@@ -1,0 +1,59 @@
+class Solution {
+    public int longestCycle(ArrayList<ArrayList<Integer>> adj) {
+        // code here
+            int n = adj.size();
+
+            int[] dist = new int[n];
+            int[] visited = new int[n];
+            int[] visitTime = new int[n];
+
+            Arrays.fill(dist, -1);
+
+            int maxlength = -1;
+
+            for (int i = 0; i < n; i++) {
+                if (visited[i] != 1) {
+                    dist[i] = 0;
+                    visited[i] = 1;
+                    visitTime[i] = i + 1;
+
+                    int length = dfs(visited, dist, visitTime, adj, i, i + 1);
+
+                    maxlength = Math.max(maxlength, length);
+                }
+            }
+
+            return maxlength;
+        }
+
+        public int dfs(int[] visited, int[] dist, int[] visitTime,
+                       ArrayList<ArrayList<Integer>> adj, int node, int id) {
+
+            Stack<Integer> st = new Stack<>();
+            st.push(node);
+
+            int maxlength = -1;
+
+            while (!st.isEmpty()) {
+                int a = st.pop();
+
+                for (int i = 0; i < adj.get(a).size(); i++) {
+                    int k = adj.get(a).get(i);
+
+                    if (visited[k] != 1) {
+                        visited[k] = 1;
+                        dist[k] = dist[a] + 1;
+                        visitTime[k] = id;
+                        st.push(k);
+                    }
+                    else if (visitTime[k] == id) {
+                        int length = dist[a] - dist[k] + 1;
+                        maxlength = Math.max(maxlength, length);
+                    }
+                }
+            }
+
+            return maxlength;
+    }
+                
+}
