@@ -1,0 +1,88 @@
+class Solution {
+    public ArrayList<Integer> shortestPath(
+        ArrayList<ArrayList<ArrayList<Integer>>> adj,
+        int src, int dest) {
+
+        int n = adj.size();
+
+        int[] dist = dijkstra(adj, dest, n);
+
+        if (dist[src] == Integer.MAX_VALUE) {
+            return new ArrayList<>(Arrays.asList(-1));
+        }
+
+        ArrayList<Integer> path = new ArrayList<>();
+        boolean[] visited = new boolean[n + 1];
+
+        int node = src;
+        path.add(node);
+        visited[node] = true;
+
+        while (node != dest) {
+
+            ArrayList<Integer> neighbours = new ArrayList<>();
+
+            for (int i = 0; i < adj.get(node - 1).size(); i++) {
+                int next = adj.get(node - 1).get(i).get(0);
+                int w = adj.get(node - 1).get(i).get(1);
+
+                if (!visited[next] &&
+                    dist[node] == w + dist[next]) {
+                    neighbours.add(next);
+                }
+            }
+
+            if (neighbours.isEmpty()) {
+                return new ArrayList<>(Arrays.asList(-1));
+            }
+
+            Collections.sort(neighbours);
+
+            node = neighbours.get(0);
+
+            path.add(node);
+            visited[node] = true;
+        }
+
+        return path;
+    }
+
+    public int[] dijkstra(
+        ArrayList<ArrayList<ArrayList<Integer>>> adj,
+        int src, int n) {
+
+        int[] dist = new int[n + 1];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+
+        PriorityQueue<int[]> pq =
+            new PriorityQueue<>((a, b) ->
+                Integer.compare(a[1], b[1]));
+
+        dist[src] = 0;
+        pq.offer(new int[]{src, 0});
+
+        while (!pq.isEmpty()) {
+
+            int[] curr = pq.poll();
+
+            int node = curr[0];
+            int wt = curr[1];
+
+            if (wt > dist[node]) continue;
+
+            for (int i = 0; i < adj.get(node - 1).size(); i++) {
+
+                int next = adj.get(node - 1).get(i).get(0);
+                int w = adj.get(node - 1).get(i).get(1);
+
+                if (dist[node] + w < dist[next]) {
+
+                    dist[next] = dist[node] + w;
+                    pq.offer(new int[]{next, dist[next]});
+                }
+            }
+        }
+
+        return dist;
+    }
+}
