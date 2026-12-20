@@ -1,0 +1,92 @@
+import java.util.*;
+
+class Solution {
+
+    static int[] parent;
+    static int[] size;
+
+    public static int find(int x) {
+        if (parent[x] == x) {
+            return x;
+        }
+
+        return parent[x] = find(parent[x]);
+    }
+
+    public static void union(int a, int b) {
+
+        int pa = find(a);
+        int pb = find(b);
+
+        if (pa == pb) {
+            return;
+        }
+
+        if (size[pa] < size[pb]) {
+            parent[pa] = pb;
+            size[pb] += size[pa];
+        } else {
+            parent[pb] = pa;
+            size[pa] += size[pb];
+        }
+    }
+
+    public static List<List<String>> accountsMerge(
+            List<List<String>> accounts) {
+
+        int n = accounts.size();
+
+        parent = new int[n];
+        size = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+
+        HashMap<String, Integer> map = new HashMap<>();
+
+        // Step 1: Map emails and perform unions
+        for (int i = 0; i < n; i++) {
+
+            for (int j = 1; j < accounts.get(i).size(); j++) {
+
+                String email = accounts.get(i).get(j);
+
+                if (!map.containsKey(email)) {
+                    map.put(email, i);
+                } else {
+                    union(i, map.get(email));
+                }
+            }
+        }
+
+        // Step 2: Group emails by their root
+        HashMap<Integer, TreeSet<String>> merged = new HashMap<>();
+
+        for (String email : map.keySet()) {
+
+            int root = find(map.get(email));
+
+            merged.putIfAbsent(root, new TreeSet<>());
+
+            merged.get(root).add(email);
+        }
+
+        // Step 3: Build the answer
+        List<List<String>> ans = new ArrayList<>();
+
+        for (int root : merged.keySet()) {
+
+            List<String> list = new ArrayList<>();
+
+            list.add(accounts.get(root).get(0));
+
+            list.addAll(merged.get(root));
+
+            ans.add(list);
+        }
+
+        return ans;
+    }
+}
