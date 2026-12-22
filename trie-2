@@ -1,0 +1,41 @@
+class Trie {
+    ArrayList<String> list;
+    public Trie() {
+        list=new ArrayList<>();
+        
+    }
+
+    public void insert(String word) {
+        list.add(word);
+        
+    }
+
+    public int countWordsEqualTo(String word) {
+        int count=0;
+        int n=list.size();
+        for(int i=0;i<n;i++)
+        {   if(list.get(i).equals(word))
+            {   count++;
+            }
+        }
+        return count;
+        
+    }
+
+    public int countWordsStartingWith(String prefix) {
+        int count=0;
+        int n=list.size();
+        for(int i=0;i<n;i++)
+        {   if(list.get(i).startsWith(prefix))
+            {   count++;
+            }
+        }
+        return count;
+        
+        
+    }
+
+    public void erase(String word) {
+        list.remove(word);
+    }
+}
