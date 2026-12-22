@@ -1,0 +1,26 @@
+class Solution {
+    public int minDeletion(String s, int k) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        for(int i=0;i<s.length();i++)
+        {   map.put(s.charAt(i),map.getOrDefault(s.charAt(i),0)+1);
+        }
+        ArrayList<Integer> list=new ArrayList<>();
+        for(int freq : map.values())
+        {
+            list.add(freq);
+        }
+        Collections.sort(list);
+        int d=list.size()-k;
+        int sum=0;
+        if(d<=0)
+        {   return 0;
+        }
+        else
+        {   for(int i=0;i<d;i++)
+            {   sum+=list.get(i);
+            }
+        }
+        return sum;
+
+    }
+}
