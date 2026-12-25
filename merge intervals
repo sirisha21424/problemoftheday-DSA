@@ -1,0 +1,31 @@
+class Solution {
+    public List<List<Integer>> merge(List<List<Integer>> intervals) {
+        // Your code goes here
+        intervals.sort((a, b) -> a.get(0) - b.get(0));
+
+        List<List<Integer>> ans = new ArrayList<>();
+
+        int start = intervals.get(0).get(0);
+        int end = intervals.get(0).get(1);
+
+        for (int i = 1; i < intervals.size(); i++) {
+
+            int nextStart = intervals.get(i).get(0);
+            int nextEnd = intervals.get(i).get(1);
+
+            if (end >= nextStart) {
+                end = Math.max(end, nextEnd);
+            } 
+            else {
+                ans.add(Arrays.asList(start, end));
+
+                start = nextStart;
+                end = nextEnd;
+            }
+        }
+
+        ans.add(Arrays.asList(start, end));
+
+        return ans;
+    }
+}
