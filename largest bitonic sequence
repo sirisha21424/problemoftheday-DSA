@@ -1,0 +1,27 @@
+class Solution {
+    public int[] bitonicArray(int n, int l, int r) {
+        // code here
+       long range = (long) r - l + 1;
+
+              if (range < (n + 2) / 2) {
+                  return new int[]{-1};
+              }
+
+              int[] ans = new int[n];
+
+              int p = (int) Math.max(1, n - range);
+              int idx = 0;
+
+              for (int i = 0; i <= p; i++) {
+                  ans[idx++] = (int)(r - p + i);
+              }
+
+              for (int i = 1; i < n - p; i++) {
+                  ans[idx++] = r - i;
+              }
+
+              return ans;
+            
+        
+    }
+}
