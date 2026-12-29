@@ -1,0 +1,15 @@
+class Solution {
+    public int minSubsets(int[] arr) {
+        // code here
+        int n=arr.length;
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int i=0;i<n;i++)
+        {   map.put(arr[i],map.getOrDefault(arr[i],0)+1);
+        }
+        int maxx=1;
+        for(Map.Entry<Integer,Integer> entry:map.entrySet())
+        {   maxx=Math.max(maxx,entry.getValue());
+        }
+        return maxx;
+    }
+}
